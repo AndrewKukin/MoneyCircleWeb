@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f7f8" />
+  <title>MoneyCircle — учёт денег</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div><p class="eyebrow">MONEYCIRCLE</p><h1>Обзор</h1><p id="currentPeriodLabel" class="muted"></p></div>
+      <button class="icon-btn" id="categoriesBtn" title="Категории">☷</button>
+    </header>
+    <main>
+      <div class="period-tabs" id="periodTabs"></div>
+      <section class="balance-grid">
+        <article class="balance-card"><span class="balance-icon expense">↗</span><span class="muted">Расходы</span><strong id="expenseTotal">0 ₽</strong></article>
+        <article class="balance-card"><span class="balance-icon income">↙</span><span class="muted">Доходы</span><strong id="incomeTotal">0 ₽</strong></article>
+      </section>
+      <section class="card chart-card"><h2>Распределение расходов</h2><div id="chartArea"></div></section>
+      <section class="operations-head"><h2>Операции</h2><select id="filterSelect"><option value="all">Все</option><option value="expense">Расходы</option><option value="income">Доходы</option></select></section>
+      <section id="operations" class="operations"></section>
+    </main>
+    <button class="add-button" id="addBtn">＋ Добавить операцию</button>
+  </div>
+  <dialog id="transactionDialog"><form method="dialog" id="transactionForm"><div class="dialog-head"><h2>Новая запись</h2><button type="button" class="close" data-close>×</button></div><div class="segmented"><label><input type="radio" name="type" value="expense" checked> Расход</label><label><input type="radio" name="type" value="income"> Доход</label></div><label>Сумма<input id="amount" type="number" min="0.01" step="0.01" placeholder="0" required></label><label>Дата<input id="date" type="date" required></label><label>Категория<select id="category" required></select></label><label>Заметка<input id="note" placeholder="Например, продукты"></label><div class="dialog-actions"><button type="button" class="secondary" data-close>Отмена</button><button class="primary">Сохранить</button></div></form></dialog>
+  <dialog id="categoriesDialog"><div class="dialog-head"><h2>Категории</h2><button type="button" class="close" data-close>×</button></div><div class="category-tabs"><button class="active" data-kind="expense">Расходы</button><button data-kind="income">Доходы</button></div><div id="categoryList"></div><button class="primary full" id="newCategoryBtn">＋ Новая категория</button></dialog>
+  <dialog id="categoryEditor"><form method="dialog" id="categoryForm"><div class="dialog-head"><h2 id="categoryTitle">Новая категория</h2><button type="button" class="close" data-close>×</button></div><input type="hidden" id="editingId"><label>Название<input id="categoryName" required placeholder="Например, Хобби"></label><label>Иконка<select id="categoryIcon"></select></label><label>Цвет<input id="categoryColor" type="color" value="#36b37e"></label><div class="dialog-actions"><button type="button" class="secondary" data-close>Отмена</button><button class="primary">Сохранить</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
