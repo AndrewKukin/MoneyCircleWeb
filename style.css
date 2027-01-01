@@ -21,3 +21,14 @@ body[data-theme="dark"]{--bg:#111820;--ink:#e7edf2;--muted:#9caab5;--card:#202a3
 body[data-theme="dark"] .period-tabs{background:#25313b}body[data-theme="dark"] .period-tabs button.active,body[data-theme="dark"] .tool-button,body[data-theme="dark"] .operations-head select,body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] dialog,body[data-theme="dark"] .operation-group{background:#202a34;color:var(--ink)}
 body[data-theme="dark"] .period-tabs button.active{box-shadow:0 2px 8px #0005}body[data-theme="dark"] .balance-card,body[data-theme="dark"] .card{background:var(--card)}body[data-theme="dark"] .operation-group{box-shadow:0 3px 14px #0003}body[data-theme="dark"] .group-summary:hover{background:#26323d}body[data-theme="dark"] .group-items{border-color:var(--line)}body[data-theme="dark"] .group-items .operation{border-color:#303b45}body[data-theme="dark"] .donut:after{background:var(--card)}body[data-theme="dark"] .segmented,body[data-theme="dark"] .close,body[data-theme="dark"] .secondary,body[data-theme="dark"] .category-tabs{background:#2b3742;color:var(--ink)}body[data-theme="dark"] .segmented label:has(input:checked),body[data-theme="dark"] .category-tabs button.active{background:#3a4854;color:#fff}body[data-theme="dark"] .category-item{border-color:var(--line)}body[data-theme="dark"] .tool-button:hover{background:#34434f}body[data-theme="dark"] .month-reminder{background:#40391f;color:#f3df94;border-color:#665b2b}body[data-theme="dark"] .chart-toggle.selected{border-color:var(--green)}
 @media(max-width:560px){#settingsBtn{margin-right:7px}.appearance-body{padding:0 18px 18px}}
+
+/* v1.4.0 period navigation */
+.period-nav{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.period-arrow{width:34px;height:34px;border:0;border-radius:10px;background:#fff;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 3px 10px #17302810}
+.period-arrow:hover{background:#e8f5ef}
+.period-nav input[type=date]{width:auto;margin:0;padding:7px 9px;border-radius:10px;font-size:13px;border:1px solid var(--line)}
+.period-today{border:0;border-radius:10px;background:#fff;color:var(--green);font:inherit;font-size:12px;font-weight:700;padding:8px 10px;cursor:pointer;box-shadow:0 3px 10px #17302810}
+body[data-theme="dark"] .period-arrow,body[data-theme="dark"] .period-today{background:#202a34;color:var(--ink)}
+body[data-theme="dark"] .period-today{color:var(--green)}
+body[data-theme="dark"] .period-arrow:hover{background:#34434f}
+@media(max-width:560px){.period-nav{gap:5px}.period-nav input[type=date]{font-size:12px;padding:6px 7px}.period-today{padding:7px 8px}}
